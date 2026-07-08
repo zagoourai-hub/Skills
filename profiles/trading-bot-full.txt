@@ -1,0 +1,18 @@
+# Profile: trading-bot-full — Python trading engine + Node.js gateway + dashboard Next.js
+core/loop-engineering
+core/security
+core/security-scan
+core/git-workflow
+core/debug
+core/api-docs
+core/ci-cd
+core/analyze-prd
+core/analyze-code
+core/execute-prd
+core/test-fix-loop
+stacks/frontend
+stacks/backend
+stacks/ai-service
+stacks/schema
+stacks/testing
+stacks/docker

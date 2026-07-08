@@ -1,0 +1,19 @@
+# Profile: saas-ai-py — ai-service Python (FastAPI), untuk ML/data-heavy
+core/loop-engineering
+core/security
+core/security-scan
+core/git-workflow
+core/debug
+core/api-docs
+core/ci-cd
+core/analyze-prd
+core/analyze-code
+core/execute-prd
+core/test-fix-loop
+stacks/frontend
+stacks/backend
+stacks/schema
+stacks/ai-service
+stacks/testing
+stacks/test-live
+stacks/docker

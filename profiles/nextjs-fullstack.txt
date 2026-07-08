@@ -1,0 +1,18 @@
+# Profile: nextjs-fullstack — Next.js fullstack (API Routes, tanpa backend/ terpisah)
+core/loop-engineering
+core/security
+core/security-scan
+core/git-workflow
+core/debug
+core/api-docs
+core/ci-cd
+core/analyze-prd
+core/analyze-code
+core/execute-prd
+core/test-fix-loop
+stacks/frontend-fullstack
+stacks/schema
+stacks/testing
+stacks/test-live
+stacks/ui-clone
+stacks/docker

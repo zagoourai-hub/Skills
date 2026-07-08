@@ -1,0 +1,12 @@
+# Profile: landing-page — Next.js statis/SSG, tanpa backend/database
+core/loop-engineering
+core/security
+core/git-workflow
+core/debug
+core/ci-cd
+core/analyze-code
+core/analyze-prd
+core/execute-prd
+stacks/frontend
+stacks/ui-clone
+stacks/docker

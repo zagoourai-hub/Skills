@@ -1,0 +1,16 @@
+# Profile: trading-bot-headless — Python trading engine + Node.js notifikasi/scheduler, tanpa dashboard web
+core/loop-engineering
+core/security
+core/security-scan
+core/git-workflow
+core/debug
+core/ci-cd
+core/analyze-prd
+core/analyze-code
+core/execute-prd
+core/test-fix-loop
+stacks/backend
+stacks/ai-service
+stacks/schema
+stacks/testing
+stacks/docker
