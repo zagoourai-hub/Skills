@@ -11,6 +11,7 @@ zagoour-skills-v6.0/
 ├── profiles/              # preset profile install
 ├── constitution/          # CLAUDE.md dan AGENTS.md per profile
 ├── .mcp.json              # Playwright MCP live Chrome
+├── setup.ps1              # shortcut installer Windows
 ├── install.ps1            # installer Windows
 ├── install.sh             # installer Linux/Mac/Git Bash
 ├── README.md
@@ -38,14 +39,27 @@ Kalau belum yakin, pakai `saas-web` untuk project frontend/backend standar, atau
 
 ## Tutorial Install
 
-### 1. Clone Skill Pack
+### 1. Download atau Clone Skill Pack
+
+Jika dari ZIP:
+
+1. Download ZIP dari GitHub.
+2. Extract ZIP.
+3. Buka PowerShell di folder hasil extract.
+4. Jalankan installer:
+
+```powershell
+pwsh -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+Command `setup.ps1` dipakai untuk memasang skill dari folder ZIP/extract ke project tujuan. Setelah jalan, installer akan meminta path project, profile, dan target CLI.
+
+Jika pakai Git:
 
 ```bash
 git clone git@github-zagoour:zagoourai-hub/Skills.git
 cd Skills
 ```
-
-Atau download ZIP dari GitHub, extract, lalu buka terminal di folder hasil extract.
 
 ### 2. Siapkan Project Tujuan
 
@@ -67,7 +81,15 @@ my-app/
 
 ### 3. Install di Windows
 
-Jalankan dari folder `Skills`:
+Jalankan dari folder hasil extract ZIP atau folder `Skills`:
+
+```powershell
+pwsh -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+Command di atas membuka installer interaktif: isi path project, pilih profile, lalu pilih target CLI.
+
+Kalau mau langsung tanpa menu:
 
 ```powershell
 pwsh -ExecutionPolicy Bypass -File install.ps1 -ProjectDir "D:\Project\MyApp" -Profile nextjs-fullstack -Choice 3
@@ -268,7 +290,7 @@ ls profiles
 Gunakan:
 
 ```powershell
-pwsh -ExecutionPolicy Bypass -File install.ps1 -ProjectDir "D:\Project\MyApp" -Profile saas-web -Choice 3
+pwsh -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 
 **MCP Playwright tidak muncul**
