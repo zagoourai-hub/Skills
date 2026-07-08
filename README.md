@@ -1,71 +1,288 @@
-# Zagoour Skills Pack v6.0 — Layered + Profile
+# Zagoour Skills Pack v6.0
 
-Skill di-scope per **profile project**, bukan semua sekaligus. Install hanya skill yang relevan dengan tipe project kamu.
+Skill pack berbasis **profile project** untuk Claude Code, Codex CLI, dan Antigravity. Installer menyalin hanya skill yang sesuai tipe project, bukan semua skill sekaligus.
 
-## Apa yang baru vs v5.4
-
-- **Layered**: skill dipisah jadi `core/` (universal) + `stacks/` (per stack).
-- **Profile**: installer baca preset profile → install hanya skill relevan.
-- **Varian `frontend-fullstack`**: untuk Next.js fullstack (API di `src/app/api`, tanpa `backend/` terpisah).
-- Update aturan umum cukup sekali di `core/` → berlaku semua profile.
-- **PRD tracker**: `execute-prd` tersedia di semua profile dan wajib membuat tracker task di `docs/<nama-prd>.tasks.md`.
-
-## Profile tersedia
-
-| Profile | Untuk | Skill stack yang ikut |
-|---------|-------|------------------------|
-| `saas-web` | Next.js + NestJS + Prisma (standar) | frontend, backend, schema, ai-service, testing, test-live, ui-clone, docker |
-| `saas-ai-nest` | Sama seperti saas-web, tapi AI = modul NestJS (bukan service terpisah) | frontend, backend, schema, testing, test-live, ui-clone, docker |
-| `saas-web-no-ai` | Next.js + NestJS standar, TANPA AI sama sekali | frontend, backend, schema, testing, test-live, ui-clone, docker |
-| `nextjs-fullstack` | Next.js fullstack (API Routes, tanpa backend/) | frontend-fullstack, schema, testing, test-live, ui-clone, docker |
-| `saas-ai-nodejs` | SaaS AI full-stack, ai-service Node.js TERPISAH | frontend, backend, ai-service, schema, testing, test-live, ui-clone, docker |
-| `saas-ai-py` | ai-service Python (FastAPI), ML/data-heavy | frontend, backend, schema, ai-service, testing, test-live, docker |
-| `trading-bot-full` | Trading bot: Python engine + Node.js gateway + dashboard Next.js | frontend, backend, ai-service, schema, testing, docker |
-| `trading-bot-headless` | Trading bot: Python engine + Node.js notifikasi/scheduler, TANPA dashboard | backend, ai-service, schema, testing, docker |
-| `landing-page` | Next.js statis/SSG, tanpa backend/database | frontend, ui-clone, docker |
-| `cli-tool` | CLI tool umum (Node.js/TypeScript, bukan AI agent) | testing, docker |
-| `cli-ai-agent` | AI Agent CLI portable, multi-provider (seperti PortaCLI) | ai-service, testing, docker |
-| `full` | Semua skill (struktur standar) | semua stacks |
-
-Semua profile selalu sertakan core utama: loop-engineering, security, git-workflow, debug, ci-cd, analyze-prd, analyze-code, dan execute-prd. Profile yang butuh validasi lebih lengkap juga menyertakan security-scan, api-docs, dan test-fix-loop sesuai stack.
-
-Saat memakai `execute-prd`, installer/constitution menginstruksikan agent untuk membuat tracker permanen di `docs/<nama-prd>.tasks.md`, lalu mengupdate status `pending` / `in_progress` / `completed` / `blocked` / `skipped` selama implementasi.
-
-## Install
-
-```bash
-# Linux/Mac/Git Bash
-bash install.sh /path/ke/project --profile nextjs-fullstack --target 3
-
-# Windows
-pwsh -ExecutionPolicy Bypass -File install.ps1 -ProjectDir "D:\Project\MyApp" -Profile nextjs-fullstack -Choice 3
-```
-
-`--target` / `-Choice`: 1=Claude Code, 2=Codex/Antigravity, 3=Keduanya.
-Tanpa argumen → installer tampilkan menu interaktif.
-
-## Struktur Pack
+## Isi Pack
 
 ```
 zagoour-skills-v6.0/
-├── core/                  # skill core lintas profile
-├── stacks/                # 9 skill per stack (termasuk frontend-fullstack)
-├── profiles/              # preset profile (.txt)
-├── CLAUDE.md              # standar global (auto-disalin)
-├── AGENTS.md
-├── .mcp.json             # Playwright live Chrome (auto-disalin)
-├── install.sh / install.ps1
+├── core/                  # skill universal
+├── stacks/                # skill per stack
+├── profiles/              # preset profile install
+├── constitution/          # CLAUDE.md dan AGENTS.md per profile
+├── .mcp.json              # Playwright MCP live Chrome
+├── install.ps1            # installer Windows
+├── install.sh             # installer Linux/Mac/Git Bash
 ├── README.md
-├── TUTORIAL.md           # cara install & pakai lengkap
-└── docs/
+└── TUTORIAL.md
 ```
 
-## Setelah install
+## Profile Tersedia
+
+| Profile | Untuk |
+|---------|-------|
+| `saas-web` | Next.js `frontend/` + NestJS `backend/` + Prisma |
+| `saas-ai-nest` | Next.js + NestJS, AI sebagai modul NestJS |
+| `saas-web-no-ai` | Next.js + NestJS + Prisma, tanpa AI |
+| `nextjs-fullstack` | Next.js fullstack, API di `src/app/api/`, tanpa `backend/` |
+| `saas-ai-nodejs` | SaaS AI fullstack dengan `ai-service` Node.js terpisah |
+| `saas-ai-py` | AI service Python/FastAPI untuk ML atau data-heavy app |
+| `trading-bot-full` | Trading engine Python + gateway Node.js + dashboard Next.js |
+| `trading-bot-headless` | Trading engine Python + scheduler/notifikasi, tanpa dashboard |
+| `landing-page` | Next.js statis/SSG tanpa backend/database |
+| `cli-tool` | CLI/tooling umum Node.js/TypeScript |
+| `cli-ai-agent` | AI Agent CLI portable multi-provider |
+| `full` | Semua skill |
+
+Kalau belum yakin, pakai `saas-web` untuk project frontend/backend standar, atau `nextjs-fullstack` untuk project Next.js saja.
+
+## Tutorial Install
+
+### 1. Clone Skill Pack
+
+```bash
+git clone git@github-zagoour:zagoourai-hub/Skills.git
+cd Skills
+```
+
+Atau download ZIP dari GitHub, extract, lalu buka terminal di folder hasil extract.
+
+### 2. Siapkan Project Tujuan
+
+Installer tidak membuat project baru. Buat atau buka project tujuan dulu.
+
+Contoh:
+
+```bash
+npx create-next-app@latest my-app
+```
+
+Untuk struktur standar SaaS, project biasanya punya:
+
+```
+my-app/
+├── frontend/
+└── backend/
+```
+
+### 3. Install di Windows
+
+Jalankan dari folder `Skills`:
+
+```powershell
+pwsh -ExecutionPolicy Bypass -File install.ps1 -ProjectDir "D:\Project\MyApp" -Profile nextjs-fullstack -Choice 3
+```
+
+### 4. Install di Linux, Mac, atau Git Bash
+
+```bash
+bash install.sh /path/ke/project --profile nextjs-fullstack --target 3
+```
+
+### 5. Parameter Installer
+
+| Parameter | Windows | Linux/Mac | Nilai |
+|-----------|---------|-----------|-------|
+| Project tujuan | `-ProjectDir` | argumen pertama | path project |
+| Profile | `-Profile` | `--profile` | nama profile |
+| Target CLI | `-Choice` | `--target` | `1`, `2`, atau `3` |
+
+Target CLI:
+
+| Nilai | Target |
+|-------|--------|
+| `1` | Claude Code saja |
+| `2` | Codex CLI / Antigravity saja |
+| `3` | Keduanya |
+
+Tanpa `-Profile` / `--profile`, installer akan menampilkan menu pilihan profile.
+
+## Hasil Install
+
+Installer menyalin file berikut ke root project tujuan:
+
+```
+project-kamu/
+├── .claude/skills/     # jika target 1 atau 3
+├── .agents/skills/     # jika target 2 atau 3
+├── CLAUDE.md
+├── AGENTS.md
+└── .mcp.json
+```
+
+Installer tidak mengubah source code aplikasi.
+
+## Verifikasi
+
+Masuk ke project tujuan:
 
 ```bash
 cd /path/ke/project
-npm run dev    # untuk fitur browser (test-live, ui-clone)
-claude         # /mcp untuk cek playwright aktif
 ```
 
-Lihat `TUTORIAL.md` untuk panduan lengkap install + pakai tiap skill.
+Cek hasil install:
+
+```bash
+ls .claude/skills
+ls .agents/skills
+```
+
+Di Windows PowerShell:
+
+```powershell
+Get-ChildItem .claude\skills
+Get-ChildItem .agents\skills
+```
+
+Kalau memilih target `1`, folder `.agents/skills` memang tidak dibuat. Kalau memilih target `2`, folder `.claude/skills` memang tidak dibuat.
+
+## Setup Playwright MCP
+
+Untuk skill `test-live`, `test-fix-loop`, dan `ui-clone`, install browser Playwright sekali per mesin:
+
+```bash
+npx playwright install chrome
+```
+
+Lalu jalankan project:
+
+```bash
+npm run dev
+```
+
+Untuk Claude Code:
+
+```bash
+claude
+/mcp
+```
+
+Pastikan MCP `playwright` muncul.
+
+## Cara Pakai
+
+Panggil skill sesuai tool yang kamu pakai:
+
+| Tool | Cara panggil |
+|------|--------------|
+| Claude Code | `/nama-skill instruksi` |
+| Codex CLI | `$nama-skill instruksi` atau sebut nama skill di prompt |
+| Antigravity | sebut nama skill di prompt |
+
+Contoh:
+
+```text
+/analyze-prd validate docs/PRD.md
+/execute-prd docs/PRD.md
+/frontend buat dashboard admin
+/backend buat CRUD products
+/test-fix-loop all
+/security-scan fix all
+```
+
+## Fungsi Masing-Masing Skill
+
+### Core Skill
+
+Core skill adalah skill lintas stack. Sebagian besar profile akan memasang skill ini.
+
+| Skill | Fungsi | Contoh pakai |
+|-------|--------|--------------|
+| `analyze-prd` | Review PRD, cek task list, cari ambiguitas, edge case, dan gap antara PRD dengan implementasi. | `/analyze-prd validate docs/PRD.md` |
+| `execute-prd` | Ubah PRD menjadi task tracker permanen, lalu implementasi bertahap dengan verifikasi. | `/execute-prd docs/PRD.md` |
+| `analyze-code` | Audit codebase: tech debt, dead code, duplikasi, performa, N+1 query, dan kualitas umum. | `/analyze-code review all` |
+| `debug` | Cari root cause error, test gagal, runtime crash, atau perilaku tidak sesuai. | `/debug error saat login` |
+| `security` | Setup dan audit security: CORS, rate limit, CSRF, enkripsi, auth hardening. | `/security setup backend` |
+| `security-scan` | Scan pre-production untuk secret bocor, data sensitif, dependency vulnerable, dan endpoint tanpa auth. | `/security-scan fix all` |
+| `git-workflow` | Branching, conventional commit, PR template, changelog, dan git hooks. | `/git-workflow setup` |
+| `ci-cd` | Buat GitHub Actions untuk lint, typecheck, test, build, dan deploy ke Coolify. | `/ci-cd setup github actions` |
+| `api-docs` | Generate dokumentasi API NestJS dengan Swagger/OpenAPI dan contoh request/response. | `/api-docs setup swagger` |
+| `test-fix-loop` | Test fitur web live, auto-fix bug aman, lalu retest sampai hijau atau batas iterasi. | `/test-fix-loop all` |
+| `loop-engineering` | Mode manual untuk mengerjakan PRD per phase, validasi, RCA, fix, lalu stop. | `/loop-engineering phase 1` |
+
+### Stack Skill
+
+Stack skill dipasang sesuai profile project.
+
+| Skill | Fungsi | Contoh pakai |
+|-------|--------|--------------|
+| `frontend` | Build UI Next.js: halaman, komponen, layout, form, tabel, modal, state, dan API call. | `/frontend buat halaman products` |
+| `frontend-fullstack` | Build Next.js fullstack dengan API Routes di `src/app/api`, tanpa backend terpisah. | `/frontend-fullstack buat CRUD products` |
+| `backend` | Build NestJS: controller, service, guard, middleware, DTO, Prisma model, dan logic backend. | `/backend buat endpoint products` |
+| `schema` | Desain Prisma schema, relasi tabel, ERD planning, dan validasi schema. | `/schema generate ecommerce` |
+| `ai-service` | Build endpoint AI, integrasi LLM, prompt engineering, provider switching, dan API key flow. | `/ai-service buat endpoint chat` |
+| `testing` | Buat unit test, integration test, E2E test, setup test, dan debug test gagal. | `/testing e2e auth flow` |
+| `test-live` | Uji aplikasi di Chrome asli via Playwright MCP, klik/isi/submit, screenshot, dan lapor bug. | `/test-live all` |
+| `ui-clone` | Clone UI dari screenshot, gambar, atau URL; ekstrak design token lalu verifikasi visual. | `/ui-clone clone design/login.png` |
+| `docker` | Buat Dockerfile, docker-compose, konfigurasi container, Coolify setup, dan troubleshoot Docker. | `/docker setup all` |
+
+### Alur Pakai yang Disarankan
+
+Untuk project baru dari PRD:
+
+```text
+/analyze-prd validate docs/PRD.md
+/schema generate dari PRD
+/execute-prd docs/PRD.md
+/test-fix-loop all
+/security-scan fix all
+/docker setup all
+```
+
+Untuk bug:
+
+```text
+/debug paste error atau jelaskan bug
+/test-fix-loop fitur-yang-bug
+```
+
+Untuk UI dari referensi:
+
+```text
+/ui-clone design/dashboard.png
+/test-live cek dashboard
+```
+
+## Update Skill Pack
+
+Di folder `Skills`:
+
+```bash
+git pull
+```
+
+Lalu jalankan installer lagi ke project yang sama. File skill, `CLAUDE.md`, dan `AGENTS.md` akan diperbarui sesuai profile.
+
+## Troubleshooting
+
+**Profile tidak ditemukan**
+
+Cek nama profile:
+
+```bash
+ls profiles
+```
+
+**PowerShell menolak script**
+
+Gunakan:
+
+```powershell
+pwsh -ExecutionPolicy Bypass -File install.ps1 -ProjectDir "D:\Project\MyApp" -Profile saas-web -Choice 3
+```
+
+**MCP Playwright tidak muncul**
+
+Pastikan `.mcp.json` ada di root project, lalu restart Claude Code.
+
+**Project path salah**
+
+Gunakan path absolut, misalnya:
+
+```powershell
+"D:\Project\MyApp"
+```
+
+## Dokumentasi Lengkap
+
+Lihat [TUTORIAL.md](TUTORIAL.md) untuk panduan detail tiap skill dan alur pemakaian project baru.
