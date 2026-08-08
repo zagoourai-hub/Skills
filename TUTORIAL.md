@@ -18,7 +18,7 @@ Panduan lengkap: install berbasis profile + cara pakai tiap skill.
 
 Skill dipisah 2 lapis:
 - **core/** — skill lintas profile. Core utama selalu menyertakan loop-engineering, security, git-workflow, debug, ci-cd, analyze-prd, analyze-code, dan execute-prd; security-scan, api-docs, dan test-fix-loop ikut sesuai kebutuhan profile.
-- **stacks/** — 9 skill per stack, diinstall sesuai profile (frontend, frontend-fullstack, backend, ai-service, schema, testing, test-live, ui-clone, docker)
+- **stacks/** — skill per stack, diinstall sesuai profile (frontend, frontend-fullstack, nextjs-python, backend, ai-service, schema, testing, test-live, ui-clone, docker)
 
 **Profile** = preset kombinasi core + stacks untuk tipe project tertentu. Installer baca profile → salin hanya skill relevan.
 
@@ -32,6 +32,7 @@ Skill dipisah 2 lapis:
 |---------|------------------------------|
 | `saas-web` | Next.js (`frontend/`) + NestJS (`backend/`) + Prisma — struktur standar Zagoour |
 | `nextjs-fullstack` | Next.js saja, API di `src/app/api/`, tanpa `backend/` terpisah, Prisma di root |
+| `nextjs-python` | Next.js (`frontend/`) + FastAPI/SQLAlchemy (`backend/`) + PostgreSQL |
 | `ai-agent` | Fokus AI gateway Node.js (Vercel AI SDK), minim UI |
 | `python-ai` | ai-service pakai Python/FastAPI (ada ML/MT5/pandas/XGBoost) |
 | `cli-tool` | CLI/tooling, tidak ada UI/backend web |
@@ -162,6 +163,9 @@ Tracker itu berisi task per fase dengan status `pending`, `in_progress`, `comple
 ```bash
 # Frontend (saas-web) / Frontend-fullstack (nextjs-fullstack)
 /frontend Buat halaman dashboard dengan tabel + pagination
+
+# Next.js + Python (nextjs-python)
+/nextjs-python Buat CRUD products dengan FastAPI + SQLAlchemy async
 
 # Backend (saas-web, ai-agent, python-ai)
 /backend Buat CRUD endpoint products

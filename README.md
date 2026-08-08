@@ -26,6 +26,7 @@ zagoour-skills-v6.0/
 | `saas-ai-nest` | Next.js + NestJS, AI sebagai modul NestJS |
 | `saas-web-no-ai` | Next.js + NestJS + Prisma, tanpa AI |
 | `nextjs-fullstack` | Next.js fullstack, API di `src/app/api/`, tanpa `backend/` |
+| `nextjs-python` | Next.js frontend + FastAPI/SQLAlchemy backend Python + PostgreSQL |
 | `saas-ai-nodejs` | SaaS AI fullstack dengan `ai-service` Node.js terpisah |
 | `saas-ai-py` | AI service Python/FastAPI untuk ML atau data-heavy app |
 | `trading-bot-full` | Trading engine Python + gateway Node.js + dashboard Next.js |
@@ -35,7 +36,7 @@ zagoour-skills-v6.0/
 | `cli-ai-agent` | AI Agent CLI portable multi-provider |
 | `full` | Semua skill |
 
-Kalau belum yakin, pakai `saas-web` untuk project frontend/backend standar, atau `nextjs-fullstack` untuk project Next.js saja.
+Kalau belum yakin, pakai `saas-web` untuk Next.js + NestJS, `nextjs-python` untuk Next.js + FastAPI, atau `nextjs-fullstack` untuk satu aplikasi Next.js saja.
 
 ## Tutorial Install
 
@@ -230,6 +231,7 @@ Stack skill dipasang sesuai profile project.
 |-------|--------|--------------|
 | `frontend` | Build UI Next.js: halaman, komponen, layout, form, tabel, modal, state, dan API call. | `/frontend buat halaman products` |
 | `frontend-fullstack` | Build Next.js fullstack dengan API Routes di `src/app/api`, tanpa backend terpisah. | `/frontend-fullstack buat CRUD products` |
+| `nextjs-python` | Build Next.js + FastAPI + SQLAlchemy/PostgreSQL, termasuk AI streaming dan background job sesuai kebutuhan. | `/nextjs-python buat CRUD products` |
 | `backend` | Build NestJS: controller, service, guard, middleware, DTO, Prisma model, dan logic backend. | `/backend buat endpoint products` |
 | `schema` | Desain Prisma schema, relasi tabel, ERD planning, dan validasi schema. | `/schema generate ecommerce` |
 | `ai-service` | Build endpoint AI, integrasi LLM, prompt engineering, provider switching, dan API key flow. | `/ai-service buat endpoint chat` |

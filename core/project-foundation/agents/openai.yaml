@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Foundation"
+  short_description: "Create tidy project structure and living docs"
+  default_prompt: "Use $project-foundation to create or update this project structure and documentation safely."

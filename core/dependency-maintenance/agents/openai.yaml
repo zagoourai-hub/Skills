@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency Maintenance"
+  short_description: "Audit and upgrade dependencies safely"
+  default_prompt: "Use $dependency-maintenance to audit this project dependencies without changing files."
