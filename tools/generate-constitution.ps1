@@ -11,6 +11,11 @@ function Get-Skills([string]$Profile) {
     } | Where-Object { $_ -ne "" }
 }
 
+function Set-Utf8CrLf([string]$Path, [string]$Value) {
+    $content = ($Value -replace "`r?`n", "`r`n").TrimEnd("`r", "`n") + "`r`n"
+    [IO.File]::WriteAllText($Path, $content, [Text.UTF8Encoding]::new($false))
+}
+
 $profiles = [ordered]@{
     "cli-ai-agent" = @{
         Name = "AI Agent CLI"
@@ -164,6 +169,56 @@ $profiles = [ordered]@{
             "Prisma v7 ada di ``frontend/prisma``; ``DATABASE_URL`` dibaca dari ``frontend/prisma.config.ts``."
         )
         Tags = "[FE]/[BE]/[OPS]"
+    }
+    "nextjs-python" = @{
+        Name = "Next.js + Python"
+        Summary = "Project ini modular monolith fullstack: Next.js sebagai frontend dan FastAPI sebagai backend Python terpisah."
+        Role = "senior Next.js + Python fullstack engineer + AI/backend architect + product architect."
+        CodeRule = "TypeScript strict untuk frontend dan Python bertipe untuk backend, clean, modular, production-ready."
+        DocsRule = "Next.js App Router, FastAPI, Pydantic v2, SQLAlchemy 2.x, Alembic, PostgreSQL, dan provider API yang dipakai"
+        Structure = @(
+            "project/",
+            "|-- frontend/         # Next.js stable App Router + TypeScript",
+            "|-- backend/",
+            "|   |-- app/",
+            "|   |   |-- main.py",
+            "|   |   |-- api/      # router /api/v1",
+            "|   |   |-- core/",
+            "|   |   |-- models/",
+            "|   |   |-- schemas/",
+            "|   |   |-- repositories/",
+            "|   |   |-- services/",
+            "|   |   |-- integrations/",
+            "|   |   |-- workers/",
+            "|   |   ``-- utils/",
+            "|   |-- migrations/",
+            "|   |-- tests/",
+            "|   |-- alembic.ini",
+            "|   ``-- pyproject.toml",
+            "``-- docker/           # optional"
+        )
+        Stack = @(
+            "**Frontend:** Next.js stable terbaru + App Router + TypeScript strict + RSC + shadcn/ui + Tailwind CSS + Zod + React Hook Form.",
+            "**Backend:** Python + FastAPI + Uvicorn + Pydantic v2 + pydantic-settings + SQLAlchemy 2.x async + Alembic + asyncpg + httpx.",
+            "**Database/Auth/Logging:** PostgreSQL + PyJWT + pwdlib/Argon2 + structlog.",
+            "**Optional Infrastructure:** Redis + ARQ untuk async kecil-menengah atau Celery untuk distributed workload kompleks; jangan pasang tanpa kebutuhan.",
+            "**Development:** uv + Ruff + Pyright + pytest + pytest-asyncio.",
+            "**Container/Edge:** Docker + Cloudflare; Nginx hanya bila platform belum menangani proxy/routing.",
+            "**AI:** provider/OpenAI-compatible SDK + FastAPI StreamingResponse/SSE; LangChain hanya untuk orchestration kompleks."
+        )
+        Rules = @(
+            "Gunakan React Server Components secara default; Client Components hanya untuk interaksi/browser API.",
+            "Urutan state frontend: server state -> URL state -> local React state -> Zustand; TanStack Query hanya untuk client-side server state kompleks.",
+            "Backend wajib modular monolith dengan alur Router -> Service -> Repository -> SQLAlchemy -> PostgreSQL dan prefix ``/api/v1``.",
+            "Gunakan SQLAlchemy 2.x typed async API (``Mapped``, ``mapped_column``, ``DeclarativeBase``, ``AsyncSession``) dengan URL ``postgresql+asyncpg://``.",
+            "Pisahkan SQLAlchemy model dari Pydantic request/response schema; semua perubahan schema production lewat Alembic migration.",
+            "Semua config dari environment via pydantic-settings dan ``.env.example``; jangan hardcode atau log secret/credential.",
+            "External HTTP request memakai ``httpx.AsyncClient`` dengan timeout, error handling, dan retry hanya bila aman.",
+            "Streaming AI harus menangani disconnect, cancellation, provider timeout/error, cleanup, dan mengirim chunk tanpa menunggu response lengkap.",
+            "JANGAN gunakan NestJS/Prisma, microservices, Redis, queue, global state, Nginx, atau LangChain sebagai default profile ini.",
+            "Jalankan lint, format check, typecheck, test, dan build yang relevan setelah perubahan."
+        )
+        Tags = "[FE]/[BE]/[AI]/[OPS]"
     }
     "saas-ai-nest" = @{
         Name = "SaaS AI Nest Module"
@@ -358,6 +413,14 @@ $profiles = [ordered]@{
     }
 }
 
+$requiredSections = @(
+    "## Caveman Autoaktif (WAJIB)",
+    "## Struktur Folder (WAJIB)",
+    "## Keamanan (WAJIB)",
+    "## Playwright & Screenshot",
+    "## Semantic HTML React & Next.js"
+)
+
 function New-Doc([string]$Profile, [string]$FileName, [hashtable]$Meta, [string[]]$Skills) {
     $agentName = if ($FileName -eq "CLAUDE.md") { "Claude Code" } else { "Codex/Antigravity" }
     $peer = if ($FileName -eq "CLAUDE.md") { "AGENTS.md" } else { "CLAUDE.md" }
@@ -449,6 +512,12 @@ File pasangan: ``$peer``. Detail implementasi ada di skill terpasang: ``$skillsI
 6. Jangan mengubah scope profile tanpa instruksi eksplisit dari user.
 $tradingRule
 
+## Caveman Autoaktif (WAJIB)
+
+- Aktifkan skill ``caveman`` level ``ultra`` otomatis pada setiap tugas dan respons; jangan menunggu perintah ``/caveman``.
+- Caveman hanya memadatkan komunikasi. Jangan mengurangi pemahaman alur, validasi, keamanan, aksesibilitas, atau verifikasi yang diminta.
+- Jika skill tidak tersedia, tetap gunakan output sesingkat mungkin tanpa menginstal atau menimpa skill secara otomatis.
+
 ## Larangan Umum
 
 - JANGAN jawab dengan asumsi jika konteks wajib belum ada.
@@ -469,6 +538,11 @@ $($Meta.Summary)
 $structure
 ~~~
 
+- Pertahankan boundary profile di atas; jangan membuat folder baru tanpa kebutuhan nyata.
+- Gunakan folder yang sudah ada dan simpan source, test, dokumentasi, serta artefak di tempat khususnya; jangan menyebar file sementara di root.
+- Jangan membuat duplikat helper, komponen, service, atau catch-all folder seperti ``utils/`` bila lokasi domain yang jelas sudah ada.
+- Hapus artefak sementara setelah verifikasi; bukti screenshot Playwright tetap disimpan hanya di ``screenshots/``.
+
 ## Stack Default
 
 $stack
@@ -480,10 +554,27 @@ $rules
 ## Keamanan (WAJIB)
 
 - Secret/API key hanya dari env/config aman, tidak pernah masuk browser response atau log.
-- Auth/session harus pakai cookie httpOnly/Secure/SameSite atau mekanisme setara sesuai stack.
+- Auth/session, bila ada, harus pakai cookie httpOnly/Secure/SameSite atau mekanisme setara sesuai stack.
 - Input publik wajib divalidasi dengan schema/DTO yang sesuai profile.
-- Endpoint publik wajib rate limit dan error response tidak membocorkan detail internal.
+- Endpoint publik, bila ada, wajib rate limit dan error response tidak membocorkan detail internal.
+- Terapkan least privilege dan cegah injection, path traversal, SSRF, XSS, CSRF, serta command injection sesuai attack surface; jangan menonaktifkan kontrol keamanan agar test lolos.
 - Dependency/security scan dijalankan saat menyentuh auth, payment, upload, AI provider, atau integrasi eksternal.
+- Gunakan script audit/security yang sudah tersedia di project. Jika belum ada, gunakan audit native package manager; jangan menambah scanner baru tanpa kebutuhan atau izin.
+
+## Playwright & Screenshot
+
+- Jika menguji UI/browser dengan Playwright, buat folder ``screenshots/`` di root project sebelum test.
+- Simpan seluruh screenshot hasil test hanya di ``screenshots/`` dengan nama deskriptif ``<halaman>-<viewport>-<state>.png``.
+- Verifikasi minimal URL/H1, error console, request network gagal, serta viewport desktop dan mobile yang relevan. Jangan klaim lulus bila bukti wajib belum diperiksa.
+
+## Semantic HTML React & Next.js
+
+- Untuk UI React atau Next.js, hasil DOM tetap wajib memakai elemen semantic (``header``, ``nav``, ``main``, ``section``, ``article``, ``aside``, ``footer``) sesuai makna dan hierarki heading yang runtut.
+- Komponen React wajib mempertahankan semantic native pada JSX: gunakan ``button`` untuk aksi, link/router link yang menghasilkan ``a`` untuk navigasi, ``label`` terhubung ke kontrol form, dan hindari ``div``/``span`` interaktif atau ARIA pengganti elemen native.
+- Pada Next.js App Router, tetapkan ``<html lang>`` dan ``body`` di root ``layout.tsx``; sediakan hanya satu ``main`` untuk setiap hierarchy route dan jangan menggandakan landmark di nested layout.
+- Gunakan ``next/link`` untuk navigasi internal, ``next/image`` untuk gambar konten yang dapat dioptimalkan, serta Metadata API untuk title/description; tetap berikan ``alt`` bermakna atau ``alt=\"\"`` untuk gambar dekoratif.
+- Server Component, Client Component, fragment, portal, dan hydration tidak mengubah kewajiban semantic DOM; periksa HTML akhir yang dirender, bukan hanya nama komponennya.
+- Pertahankan keyboard navigation, focus state terlihat, contrast cukup, pesan error yang terhubung ke field, dan reduced-motion bila ada animasi.
 $riskSection$uiSection$prdSection$testSection
 
 ## Proses PRD
@@ -519,7 +610,10 @@ foreach ($profile in $profiles.Keys) {
     New-Item -ItemType Directory -Path $dir -Force | Out-Null
     foreach ($fileName in @("CLAUDE.md", "AGENTS.md")) {
         $content = New-Doc $profile $fileName $profiles[$profile] $skills
-        Set-Content -Path (Join-Path $dir $fileName) -Value $content -Encoding UTF8
+        foreach ($section in $requiredSections) {
+            if (-not $content.Contains($section)) { throw "$fileName profile '$profile' tidak memiliki section wajib: $section" }
+        }
+        Set-Utf8CrLf (Join-Path $dir $fileName) $content
     }
 }
 
@@ -538,8 +632,13 @@ bash install.sh /path/ke/project --profile nextjs-fullstack --target 3
 .\install.ps1 -ProjectDir C:\path\ke\project -Profile nextjs-fullstack -Choice 3
 ~~~
 "@
-Set-Content -Path (Join-Path $Root "CLAUDE.md") -Value $fallback -Encoding UTF8
-Set-Content -Path (Join-Path $Root "AGENTS.md") -Value $fallback -Encoding UTF8
+foreach ($fileName in @("CLAUDE.md", "AGENTS.md")) {
+    $path = Join-Path $Root $fileName
+    $existing = if (Test-Path $path) { (Get-Content -Raw $path) -replace "`r?`n", "`n" } else { "" }
+    if ($existing.TrimEnd() -ne ($fallback -replace "`r?`n", "`n").TrimEnd()) {
+        Set-Utf8CrLf $path $fallback
+    }
+}
 
 Write-Host "Generated constitution files for $($profiles.Count) profiles."
 
