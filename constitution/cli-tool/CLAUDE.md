@@ -1,7 +1,7 @@
 # CLAUDE.md - Zagoour Standards [profile: cli-tool]
 
 Konstitusi project untuk Claude Code. File ini harus selalu mengikuti profile installer yang dipilih.
-File pasangan: `AGENTS.md`. Detail implementasi ada di skill terpasang: `loop-engineering, security, git-workflow, debug, ci-cd, analyze-code, analyze-prd, execute-prd, testing, docker`.
+File pasangan: `AGENTS.md`. Detail implementasi ada di skill terpasang: `loop-engineering, security, security-audit, git-workflow, debug, ci-cd, analyze-code, analyze-prd, execute-prd, testing, docker`.
 
 ---
 
@@ -120,7 +120,7 @@ Kalau diminta membuat PRD baru, tanyakan kebutuhan inti dulu dan tulis phase -> 
 
 ## Skill Terkait
 
-`loop-engineering, security, git-workflow, debug, ci-cd, analyze-code, analyze-prd, execute-prd, testing, docker`
+`loop-engineering, security, security-audit, git-workflow, debug, ci-cd, analyze-code, analyze-prd, execute-prd, testing, docker`
 
 ## Status Proyek & Progress Tracking (Updated: --auto isi--)
 

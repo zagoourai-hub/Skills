@@ -1,7 +1,7 @@
 # Profile: full — semua skill (frontend/ + backend/ standar)
 core/loop-engineering
 core/security
-core/security-scan
+core/security-audit
 core/git-workflow
 core/debug
 core/api-docs

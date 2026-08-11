@@ -1,7 +1,7 @@
 # Profile: saas-web-no-ai — Next.js + NestJS + Prisma, TANPA AI sama sekali
 core/loop-engineering
 core/security
-core/security-scan
+core/security-audit
 core/git-workflow
 core/debug
 core/api-docs

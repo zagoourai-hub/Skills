@@ -36,6 +36,8 @@ zagoour-skills-v6.0/
 | `cli-ai-agent` | AI Agent CLI portable multi-provider |
 | `full` | Semua skill |
 
+Semua profile memasang `security-audit`. Bagian DAST, TLS, dan browser-security akan dilewati secara eksplisit bila tidak applicable atau tool opsionalnya tidak tersedia.
+
 Kalau belum yakin, pakai `saas-web` untuk Next.js + NestJS, `nextjs-python` untuk Next.js + FastAPI, atau `nextjs-fullstack` untuk satu aplikasi Next.js saja.
 
 ## Tutorial Install
@@ -200,7 +202,7 @@ Contoh:
 /frontend buat dashboard admin
 /backend buat CRUD products
 /test-fix-loop all
-/security-scan fix all
+/security-audit
 ```
 
 ## Fungsi Masing-Masing Skill
@@ -216,7 +218,7 @@ Core skill adalah skill lintas stack. Sebagian besar profile akan memasang skill
 | `analyze-code` | Audit codebase: tech debt, dead code, duplikasi, performa, N+1 query, dan kualitas umum. | `/analyze-code review all` |
 | `debug` | Cari root cause error, test gagal, runtime crash, atau perilaku tidak sesuai. | `/debug error saat login` |
 | `security` | Setup dan audit security: CORS, rate limit, CSRF, enkripsi, auth hardening. | `/security setup backend` |
-| `security-scan` | Scan pre-production untuk secret bocor, data sensitif, dependency vulnerable, dan endpoint tanpa auth. | `/security-scan fix all` |
+| `security-audit` | Audit authorized end-to-end: deteksi stack, dependency audit, review source, ZAP via Docker, safe fix, regression test, re-scan, dan `SECURITY-AUDIT.md`. | `/security-audit` |
 | `git-workflow` | Branching, conventional commit, PR template, changelog, dan git hooks. | `/git-workflow setup` |
 | `ci-cd` | Buat GitHub Actions untuk lint, typecheck, test, build, dan deploy ke Coolify. | `/ci-cd setup github actions` |
 | `api-docs` | Generate dokumentasi API NestJS dengan Swagger/OpenAPI dan contoh request/response. | `/api-docs setup swagger` |
@@ -249,7 +251,7 @@ Untuk project baru dari PRD:
 /schema generate dari PRD
 /execute-prd docs/PRD.md
 /test-fix-loop all
-/security-scan fix all
+/security-audit
 /docker setup all
 ```
 

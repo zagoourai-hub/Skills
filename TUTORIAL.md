@@ -17,7 +17,7 @@ Panduan lengkap: install berbasis profile + cara pakai tiap skill.
 ## 1. Konsep v6.0
 
 Skill dipisah 2 lapis:
-- **core/** — skill lintas profile. Core utama selalu menyertakan loop-engineering, security, git-workflow, debug, ci-cd, analyze-prd, analyze-code, dan execute-prd; security-scan, api-docs, dan test-fix-loop ikut sesuai kebutuhan profile.
+- **core/** — skill lintas profile. Semua profile menyertakan security-audit; core lain seperti loop-engineering, security, git-workflow, debug, ci-cd, analyze-prd, analyze-code, api-docs, execute-prd, dan test-fix-loop ikut sesuai kebutuhan profile.
 - **stacks/** — skill per stack, diinstall sesuai profile (frontend, frontend-fullstack, nextjs-python, backend, ai-service, schema, testing, test-live, ui-clone, docker)
 
 **Profile** = preset kombinasi core + stacks untuk tipe project tertentu. Installer baca profile → salin hanya skill relevan.
@@ -107,7 +107,7 @@ ls -a | grep -E "CLAUDE|AGENTS|mcp"
 Contoh hasil profile `nextjs-fullstack` (tidak ada `backend`/`ai-service` — benar):
 ```
 analyze-code  analyze-prd  debug  docker  execute-prd
-frontend-fullstack  git-workflow  schema  security  security-scan
+frontend-fullstack  git-workflow  schema  security  security-audit
 test-fix-loop  test-live  testing  ui-clone
 ```
 
@@ -142,7 +142,7 @@ Prefix: `/skill` (Claude Code), `$skill` (Codex), atau sebut nama di prompt (Ant
 
 ```bash
 /security setup backend                  # setup keamanan
-/security-scan fix all                   # deteksi celah + auto-fix
+/security-audit                          # audit authorized + safe fix + re-scan + report
 /git-workflow setup                      # husky + commitlint
 /debug <paste error>                     # root cause analysis
 /analyze-prd validate docs/PRD-x.md      # validasi PRD
@@ -194,12 +194,12 @@ Tracker itu berisi task per fase dengan status `pending`, `in_progress`, `comple
 /execute-prd docs/PRD-myapp.md              # 3. eksekusi bertahap
 /ui-clone tiap halaman dari design/          # 4. samakan UI
 /test-fix-loop all                           # 5. uji + auto-fix
-/security-scan fix all                       # 6. scan keamanan
+/security-audit                              # 6. audit keamanan end-to-end
 /docker setup all                            # 7. deploy
 ```
 
 ### Skill manual (wajib panggil eksplisit)
-`security`, `security-scan`, `git-workflow`, `test-live`, `test-fix-loop` — tidak auto-trigger.
+`security`, `security-audit`, `git-workflow`, `test-live`, `test-fix-loop` — panggil eksplisit untuk workflow penuh.
 
 ---
 
@@ -232,7 +232,7 @@ Ubah section `## Struktur Folder` atau tambah catatan. CLAUDE.md project-level �
 | Masalah | Solusi |
 |---------|--------|
 | Skill tidak ter-load | `cd` ke root project dulu sebelum `claude`/`codex`/`agy` |
-| `security`/`test-live` tidak jalan sendiri | Manual-only — panggil eksplisit |
+| `security-audit`/`test-live` tidak jalan sendiri | Panggil skill secara eksplisit |
 | Profile salah pilih | Jalankan installer lagi dengan profile benar (overwrite) |
 | Playwright tidak ada | `npx playwright install chrome` + cek `/mcp` |
 | `.mcp.json` sudah ada | Installer skip otomatis (tidak timpa server lain) |

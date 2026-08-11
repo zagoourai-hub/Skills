@@ -1,7 +1,7 @@
 # CLAUDE.md - Zagoour Standards [profile: saas-ai-py]
 
 Konstitusi project untuk Claude Code. File ini harus selalu mengikuti profile installer yang dipilih.
-File pasangan: `AGENTS.md`. Detail implementasi ada di skill terpasang: `loop-engineering, security, security-scan, git-workflow, debug, api-docs, ci-cd, analyze-prd, analyze-code, execute-prd, test-fix-loop, frontend, backend, schema, ai-service, testing, test-live, docker`.
+File pasangan: `AGENTS.md`. Detail implementasi ada di skill terpasang: `loop-engineering, security, security-audit, git-workflow, debug, api-docs, ci-cd, analyze-prd, analyze-code, execute-prd, test-fix-loop, frontend, backend, schema, ai-service, testing, test-live, docker`.
 
 ---
 
@@ -127,7 +127,7 @@ Kalau diminta membuat PRD baru, tanyakan kebutuhan inti dulu dan tulis phase -> 
 
 ## Skill Terkait
 
-`loop-engineering, security, security-scan, git-workflow, debug, api-docs, ci-cd, analyze-prd, analyze-code, execute-prd, test-fix-loop, frontend, backend, schema, ai-service, testing, test-live, docker`
+`loop-engineering, security, security-audit, git-workflow, debug, api-docs, ci-cd, analyze-prd, analyze-code, execute-prd, test-fix-loop, frontend, backend, schema, ai-service, testing, test-live, docker`
 
 ## Status Proyek & Progress Tracking (Updated: --auto isi--)
 

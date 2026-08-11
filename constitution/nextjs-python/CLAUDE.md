@@ -1,7 +1,7 @@
 # CLAUDE.md - Zagoour Standards [profile: nextjs-python]
 
 Konstitusi project untuk Claude Code. File ini harus selalu mengikuti profile installer yang dipilih.
-File pasangan: `AGENTS.md`. Detail implementasi ada di skill terpasang: `loop-engineering, security-scan, git-workflow, analyze-prd, execute-prd, test-fix-loop, nextjs-python, test-live, ui-clone`.
+File pasangan: `AGENTS.md`. Detail implementasi ada di skill terpasang: `loop-engineering, security-audit, git-workflow, analyze-prd, execute-prd, test-fix-loop, nextjs-python, test-live, ui-clone`.
 
 ---
 
@@ -157,7 +157,7 @@ Kalau diminta membuat PRD baru, tanyakan kebutuhan inti dulu dan tulis phase -> 
 
 ## Skill Terkait
 
-`loop-engineering, security-scan, git-workflow, analyze-prd, execute-prd, test-fix-loop, nextjs-python, test-live, ui-clone`
+`loop-engineering, security-audit, git-workflow, analyze-prd, execute-prd, test-fix-loop, nextjs-python, test-live, ui-clone`
 
 ## Status Proyek & Progress Tracking (Updated: --auto isi--)
 

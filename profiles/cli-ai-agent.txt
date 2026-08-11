@@ -1,6 +1,7 @@
 # Profile: cli-ai-agent — AI Agent CLI (portable, multi-provider LLM, seperti PortaCLI)
 core/loop-engineering
 core/security
+core/security-audit
 core/git-workflow
 core/debug
 core/ci-cd

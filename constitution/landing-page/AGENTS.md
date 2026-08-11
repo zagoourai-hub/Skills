@@ -1,7 +1,7 @@
 # AGENTS.md - Zagoour Standards [profile: landing-page]
 
 Konstitusi project untuk Codex/Antigravity. File ini harus selalu mengikuti profile installer yang dipilih.
-File pasangan: `CLAUDE.md`. Detail implementasi ada di skill terpasang: `loop-engineering, security, git-workflow, debug, ci-cd, analyze-code, analyze-prd, execute-prd, frontend, ui-clone, docker`.
+File pasangan: `CLAUDE.md`. Detail implementasi ada di skill terpasang: `loop-engineering, security, security-audit, git-workflow, debug, ci-cd, analyze-code, analyze-prd, execute-prd, frontend, ui-clone, docker`.
 
 ---
 
@@ -130,7 +130,7 @@ Kalau diminta membuat PRD baru, tanyakan kebutuhan inti dulu dan tulis phase -> 
 
 ## Skill Terkait
 
-`loop-engineering, security, git-workflow, debug, ci-cd, analyze-code, analyze-prd, execute-prd, frontend, ui-clone, docker`
+`loop-engineering, security, security-audit, git-workflow, debug, ci-cd, analyze-code, analyze-prd, execute-prd, frontend, ui-clone, docker`
 
 ## Status Proyek & Progress Tracking (Updated: --auto isi--)
 

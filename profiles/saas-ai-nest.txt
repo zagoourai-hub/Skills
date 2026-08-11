@@ -1,7 +1,7 @@
 # Profile: saas-ai-nest — Next.js + NestJS, AI sebagai modul NestJS (bukan service terpisah)
 core/loop-engineering
 core/security
-core/security-scan
+core/security-audit
 core/git-workflow
 core/debug
 core/api-docs

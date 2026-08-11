@@ -1,7 +1,7 @@
 # Profile: saas-ai-nodejs — Next.js + NestJS + ai-service Node.js (Vercel AI SDK) terpisah
 core/loop-engineering
 core/security
-core/security-scan
+core/security-audit
 core/git-workflow
 core/debug
 core/api-docs

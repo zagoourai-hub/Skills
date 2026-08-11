@@ -1,7 +1,7 @@
 # AGENTS.md - Zagoour Standards [profile: trading-bot-full]
 
 Konstitusi project untuk Codex/Antigravity. File ini harus selalu mengikuti profile installer yang dipilih.
-File pasangan: `CLAUDE.md`. Detail implementasi ada di skill terpasang: `loop-engineering, security, security-scan, git-workflow, debug, api-docs, ci-cd, analyze-prd, analyze-code, execute-prd, test-fix-loop, frontend, backend, ai-service, schema, testing, docker`.
+File pasangan: `CLAUDE.md`. Detail implementasi ada di skill terpasang: `loop-engineering, security, security-audit, git-workflow, debug, api-docs, ci-cd, analyze-prd, analyze-code, execute-prd, test-fix-loop, frontend, backend, ai-service, schema, testing, docker`.
 
 ---
 
@@ -135,7 +135,7 @@ Kalau diminta membuat PRD baru, tanyakan kebutuhan inti dulu dan tulis phase -> 
 
 ## Skill Terkait
 
-`loop-engineering, security, security-scan, git-workflow, debug, api-docs, ci-cd, analyze-prd, analyze-code, execute-prd, test-fix-loop, frontend, backend, ai-service, schema, testing, docker`
+`loop-engineering, security, security-audit, git-workflow, debug, api-docs, ci-cd, analyze-prd, analyze-code, execute-prd, test-fix-loop, frontend, backend, ai-service, schema, testing, docker`
 
 ## Status Proyek & Progress Tracking (Updated: --auto isi--)
 
